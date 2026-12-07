@@ -191,7 +191,7 @@ func start_new_game() -> void:
 		speed_text.text = "SPEED 
 		
 		" + str(round(1 / fall_interval * 10) )
-		#gommmeee
+		#gommmeee eeee
 	
 	is_holding_left = false
 	is_holding_right = false
