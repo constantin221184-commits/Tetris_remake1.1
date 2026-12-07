@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c5njlty4mx1ac"
+path="res://.godot/imported/P10-2 - Stomp Combo 2.wav-976efcecf1e237d5a743f9c72e850dee.sample"
+
+[deps]
+
+source_file="res://sfx/P10-2 - Stomp Combo 2.wav"
+dest_files=["res://.godot/imported/P10-2 - Stomp Combo 2.wav-976efcecf1e237d5a743f9c72e850dee.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

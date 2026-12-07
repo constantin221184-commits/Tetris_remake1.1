@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bey75wd88x1uj"]
+
+[ext_resource type="Shader" uid="uid://dle2f1chnlavl" path="res://shader/crt_lite.gdshader" id="1_c4rma"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_c4rma")
+shader_parameter/curvature = 0.0250000011875
+shader_parameter/corner_radius = 0.0570000027075
+shader_parameter/border_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines = 0.35
+shader_parameter/scanline_size = 3.0
+shader_parameter/vignette = 0.378000017955
+shader_parameter/brightness = 1.1
+shader_parameter/rgb_mask = false
+shader_parameter/mask_strength = 0.0470000022325
+shader_parameter/mask_type = 0
+shader_parameter/saturation = 1.0
+shader_parameter/contrast = 1.0
+shader_parameter/warmth = 0.0
+shader_parameter/monochrome = 0.0
+shader_parameter/phosphor_curve = 1.8
+shader_parameter/phosphor_color = Color(0.35, 1, 0.45, 1)
+shader_parameter/noise = 0.0
+shader_parameter/flicker = 0.0550000026125
+shader_parameter/rolling_bar = 0.0
+shader_parameter/glass_reflection = 0.0
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1922209337]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1647691066]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

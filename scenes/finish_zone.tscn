@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bexswr7g6cs06"]
+
+[ext_resource type="Script" uid="uid://dyexklapi7rya" path="res://scenes/finish_zone.gd" id="1_6inou"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(34.75, 159.75)
+
+[node name="Finish_zone" type="Area2D" unique_id=314072736]
+script = ExtResource("1_6inou")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1638323741]
+position = Vector2(847.375, 463.875)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
