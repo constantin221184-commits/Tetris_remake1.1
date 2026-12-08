@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4r7s0yqsgmb7"]
 
 [ext_resource type="Script" uid="uid://csfa5f0lntq4j" path="res://main_menu.gd" id="1_tjifo"]
-[ext_resource type="LabelSettings" uid="uid://b1r5igaeid124" path="res://scenes/levels/main_font.tres" id="2_bie51"]
+[ext_resource type="LabelSettings" uid="uid://b1r5igaeid124" path="res://main_font.tres" id="2_bie51"]
 [ext_resource type="PackedScene" uid="uid://brx3uthes6o4q" path="res://scenes/main_menu.tscn" id="2_ih2x6"]
 [ext_resource type="Texture2D" uid="uid://b5t40h1134k1q" path="res://art/title.png" id="3_ih2x6"]
 

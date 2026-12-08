@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://seprer4b3mfu"]
 
 [ext_resource type="Script" uid="uid://hahvfoqimwmb" path="res://ui_scenes/game_hud.gd" id="1_gtnmc"]
-[ext_resource type="LabelSettings" uid="uid://b1r5igaeid124" path="res://scenes/levels/main_font.tres" id="1_qcjif"]
+[ext_resource type="LabelSettings" uid="uid://b1r5igaeid124" path="res://main_font.tres" id="1_qcjif"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.6, 0.6, 0.6, 0)

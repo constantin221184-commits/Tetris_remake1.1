@@ -1,7 +1,0 @@
-[gd_resource type="LabelSettings" format=3 uid="uid://b1r5igaeid124"]
-
-[ext_resource type="FontFile" uid="uid://btpsimeg0qnht" path="res://art/PressStart2P-Regular.ttf" id="1_sjlnq"]
-
-[resource]
-font = ExtResource("1_sjlnq")
-font_size = 20

@@ -7,8 +7,9 @@ var levels: Array[int] = [1, 2, 3]
 var difficulty_index: int = 0
 var current_row: int = 0
 
-@onready var left_arrow: Label = $"../LeftArrow"
-@onready var right_arrow: Label = $"../RightArrow"
+@onready var left_arrow: TextureRect = $"../LeftArrow"
+
+@onready var right_arrow: TextureRect = $"../RightArrow"
 
 @onready var difficulty_label: Label = $Difficulty_container/Value_label
 @onready var level_label: Label = $Level_container/Level_Value_label
@@ -20,11 +21,12 @@ var current_row: int = 0
 
 var level_index: int = 0
 
-var right_arrow_offset : float = 50
 var multiply_value: float = .7
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	update_texts()
 	await get_tree().process_frame
 	update_arrows()
 	
@@ -40,29 +42,28 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("DOWN"):
 		current_row = (current_row + 1) % row_count
-		update_arrows()
 		await get_tree().process_frame
+		update_arrows()
 		accept_event()
 		
 	elif event.is_action_pressed("UP"):
 		current_row = (current_row -1 + row_count) % row_count
-		update_arrows()
 		await get_tree().process_frame
+		update_arrows()
 		accept_event()
 	
 	elif event.is_action_pressed("LEFT"):
 		change_value(-1)
-		await get_tree().process_frame
 		accept_event()
 	
 	elif event.is_action_pressed("RIGHT"):
 		change_value(1)
-		await get_tree().process_frame
 		accept_event()
 		
 	elif event.is_action_pressed("ENTER"):
 		if current_row == 2:
 			start_game()
+			accept_event()
 	
 	
 func change_value(step: int) -> void:
@@ -79,13 +80,14 @@ func update_texts() -> void:
 	difficulty_label.text = difficulties[difficulty_index]
 	level_label.text = str(levels[level_index])
 	
-	if difficulty_index > 0:
-		multiply_label.text = "(x" + str(difficulty_index + .5) + ")"
-		multiply_value = (difficulty_index + .5)
+	if multiply_label != null:
+		if difficulty_index > 0:
+			multiply_label.text = "(x" + str(difficulty_index + .5) + ")"
+			multiply_value = (difficulty_index + .5)
 	
-	else:
-		multiply_label.text = "(x0.7)"
-		multiply_value = 0.7
+		else:
+			multiply_label.text = "(x0.7)"
+			multiply_value = 0.7
 		
 		
 	
@@ -109,17 +111,16 @@ func update_arrows() -> void:
 		center_y - right_arrow.size.y * 0.5
 		
 	)
-	if right_arrow.global_position.y != left_arrow.global_position.y:
-		right_arrow.global_position.y = left_arrow.global_position.y
+	
 	
 func start_game() -> void:
-	if level_index <= available_levels.size() and available_levels[level_index] != null:
-		get_tree().change_scene_to_packed(available_levels[level_index])
-	else:
-		return
-		
 	
 	if GameHud.score_multiply != null:
 		GameHud.score_multiply = multiply_value
 		print(GameHud.score_multiply)
+		
+	if level_index >= 0 and level_index < available_levels.size() and available_levels[level_index] != null:
+		get_tree().change_scene_to_packed(available_levels[level_index])
+	
+	
 	

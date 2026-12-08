@@ -189,10 +189,12 @@ func start_new_game() -> void:
 	
 	$"/root/GameHud/GameOverLabel".visible = false
 	
+	fall_interval = fall_interval / GameHud.score_multiply
+	
 	if speed_text != null:
 		speed_text.text = "SPEED 
 		
-		" + str(round(1 / fall_interval * 10 * GameHud.score_multiply) )
+		" + str(round(1 / fall_interval * 10) )
 		#gommmeee eeee
 	
 	is_holding_left = false
