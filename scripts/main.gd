@@ -104,7 +104,7 @@ var fall_timer: float = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	speed_text = GameHud.get_node("FallSpeedLabel")
-	
+	GameHud.visible = true
 
 	start_new_game()
 	
@@ -185,12 +185,14 @@ func start_new_game() -> void:
 	clear_tetromino()
 	clear_next_tetromino_preview()
 	
+	GameHud.visible = true
+	
 	$"/root/GameHud/GameOverLabel".visible = false
 	
 	if speed_text != null:
 		speed_text.text = "SPEED 
 		
-		" + str(round(1 / fall_interval * 10) )
+		" + str(round(1 / fall_interval * 10 * GameHud.score_multiply) )
 		#gommmeee eeee
 	
 	is_holding_left = false

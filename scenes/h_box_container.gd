@@ -1,0 +1,125 @@
+extends VBoxContainer
+
+var menu_rows : int
+var difficulties: Array = ["TOO EASY", "EASY", "NORMAL", "HARD"]
+@export var available_levels: Array[PackedScene]
+var levels: Array[int] = [1, 2, 3]
+var difficulty_index: int = 0
+var current_row: int = 0
+
+@onready var left_arrow: Label = $"../LeftArrow"
+@onready var right_arrow: Label = $"../RightArrow"
+
+@onready var difficulty_label: Label = $Difficulty_container/Value_label
+@onready var level_label: Label = $Level_container/Level_Value_label
+@onready var multiply_label: Label
+
+@onready var h_box_container: VBoxContainer = $"."
+
+@export var arrow_padding: float = 16.0
+
+var level_index: int = 0
+
+var right_arrow_offset : float = 50
+var multiply_value: float = .7
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	await get_tree().process_frame
+	update_arrows()
+	
+	multiply_label = GameHud.get_node("Multiply_label")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+	
+func _unhandled_input(event: InputEvent) -> void:
+	var row_count = h_box_container.get_child_count()
+	
+	if event.is_action_pressed("DOWN"):
+		current_row = (current_row + 1) % row_count
+		update_arrows()
+		await get_tree().process_frame
+		accept_event()
+		
+	elif event.is_action_pressed("UP"):
+		current_row = (current_row -1 + row_count) % row_count
+		update_arrows()
+		await get_tree().process_frame
+		accept_event()
+	
+	elif event.is_action_pressed("LEFT"):
+		change_value(-1)
+		await get_tree().process_frame
+		accept_event()
+	
+	elif event.is_action_pressed("RIGHT"):
+		change_value(1)
+		await get_tree().process_frame
+		accept_event()
+		
+	elif event.is_action_pressed("ENTER"):
+		if current_row == 2:
+			start_game()
+	
+	
+func change_value(step: int) -> void:
+	if current_row == 0:
+		difficulty_index = clamp(difficulty_index + step, 0, difficulties.size() -1)
+	elif current_row == 1:
+		level_index = clamp(level_index + step, 0, levels.size() -1)
+	
+	update_texts()
+	await get_tree().process_frame
+	update_arrows()
+
+func update_texts() -> void:
+	difficulty_label.text = difficulties[difficulty_index]
+	level_label.text = str(levels[level_index])
+	
+	if difficulty_index > 0:
+		multiply_label.text = "(x" + str(difficulty_index + .5) + ")"
+		multiply_value = (difficulty_index + .5)
+	
+	else:
+		multiply_label.text = "(x0.7)"
+		multiply_value = 0.7
+		
+		
+	
+	
+
+func update_arrows() -> void:
+	var target_row := h_box_container.get_child(current_row) as Control
+	if target_row == null:
+		return
+		
+	var rect := target_row.get_global_rect()
+	var center_y := rect.position.y + rect.size.y * 0.5
+	
+	left_arrow.global_position = Vector2(
+		rect.position.x - left_arrow.size.x - arrow_padding,
+		center_y - left_arrow.size.y * 0.5
+	)
+	
+	right_arrow.global_position = Vector2(
+		rect.end.x + right_arrow.size.x + arrow_padding,
+		center_y - right_arrow.size.y * 0.5
+		
+	)
+	if right_arrow.global_position.y != left_arrow.global_position.y:
+		right_arrow.global_position.y = left_arrow.global_position.y
+	
+func start_game() -> void:
+	if level_index <= available_levels.size() and available_levels[level_index] != null:
+		get_tree().change_scene_to_packed(available_levels[level_index])
+	else:
+		return
+		
+	
+	if GameHud.score_multiply != null:
+		GameHud.score_multiply = multiply_value
+		print(GameHud.score_multiply)
+	

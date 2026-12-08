@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://brx3uthes6o4q"]
+
+[ext_resource type="Script" uid="uid://bstle1wy5xl1n" path="res://scenes/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="LabelSettings" uid="uid://b1r5igaeid124" path="res://scenes/levels/main_font.tres" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://dp2drn8l0vw5t" path="res://scenes/h_box_container.gd" id="2_bqqt6"]
+
+[node name="MainMenu" type="Control" unique_id=868890845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1630595989]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 199.0
+offset_right = 1080.0
+offset_bottom = 447.0
+theme_override_constants/separation = 94
+script = ExtResource("2_bqqt6")
+
+[node name="Difficulty_container" type="HBoxContainer" parent="HBoxContainer" unique_id=981594614]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Difficulty_label" type="Label" parent="HBoxContainer/Difficulty_container" unique_id=1064223738]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "DIFFICULTY  :  "
+label_settings = ExtResource("1_l6cm7")
+
+[node name="Value_label" type="Label" parent="HBoxContainer/Difficulty_container" unique_id=693265924]
+layout_mode = 2
+text = "TOO EASY"
+label_settings = ExtResource("1_l6cm7")
+
+[node name="Level_container" type="HBoxContainer" parent="HBoxContainer" unique_id=1612908074]
+layout_mode = 2
+theme_override_constants/separation = 21
+
+[node name="Level_label" type="Label" parent="HBoxContainer/Level_container" unique_id=319013752]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "LEVEL       : "
+label_settings = ExtResource("1_l6cm7")
+
+[node name="Level_Value_label" type="Label" parent="HBoxContainer/Level_container" unique_id=2055495160]
+layout_mode = 2
+text = "1"
+label_settings = ExtResource("1_l6cm7")
+
+[node name="StartRow_container" type="HBoxContainer" parent="HBoxContainer" unique_id=662829408]
+layout_mode = 2
+
+[node name="Start_game_label" type="Label" parent="HBoxContainer/StartRow_container" unique_id=1989660842]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "START GAME"
+label_settings = ExtResource("1_l6cm7")
+
+[node name="LeftArrow" type="Label" parent="." unique_id=1220870348]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 45
+text = "►"
+
+[node name="RightArrow" type="Label" parent="." unique_id=1843279558]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 63.0
+theme_override_font_sizes/font_size = 45
+text = "◄"
