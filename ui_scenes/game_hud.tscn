@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://seprer4b3mfu"]
 
 [ext_resource type="Script" uid="uid://hahvfoqimwmb" path="res://ui_scenes/game_hud.gd" id="1_gtnmc"]
-[ext_resource type="LabelSettings" uid="uid://b1r5igaeid124" path="res://main_font.tres" id="1_qcjif"]
+[ext_resource type="LabelSettings" uid="uid://depkjoh61mses" path="res://main_font.res" id="2_gtnmc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -31,7 +31,7 @@ offset_right = 1147.0
 offset_bottom = 146.0
 theme_override_font_sizes/font_size = 48
 text = "NEXT PIECE"
-label_settings = ExtResource("1_qcjif")
+label_settings = ExtResource("2_gtnmc")
 
 [node name="FallSpeedLabel" type="Label" parent="." unique_id=1123801800]
 offset_left = 949.0
@@ -41,7 +41,7 @@ offset_bottom = 426.0
 theme_override_fonts/font = SubResource("SystemFont_6761a")
 theme_override_font_sizes/font_size = 48
 text = "Speed 0"
-label_settings = ExtResource("1_qcjif")
+label_settings = ExtResource("2_gtnmc")
 
 [node name="GameOverLabel" type="Label" parent="." unique_id=1280668548]
 visible = false
@@ -52,6 +52,7 @@ offset_bottom = 401.0
 theme_override_colors/font_color = Color(0.8216956, 0.18890688, 0.15083024, 1)
 theme_override_font_sizes/font_size = 93
 text = "GAME OVER"
+label_settings = ExtResource("2_gtnmc")
 
 [node name="Multiply_label" type="Label" parent="." unique_id=329705293]
 offset_left = 1048.0001
@@ -60,4 +61,4 @@ offset_right = 1128.0001
 offset_bottom = 461.00003
 rotation = 0.12391838
 text = "(x0.7)"
-label_settings = ExtResource("1_qcjif")
+label_settings = ExtResource("2_gtnmc")
