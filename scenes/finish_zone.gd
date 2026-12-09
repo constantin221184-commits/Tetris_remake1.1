@@ -18,7 +18,10 @@ func _on_body_entered(body: Node2D) -> void:
 		Sfx.finish_sound.play()
 		
 		# szene wechseln
-		
-		get_tree().change_scene_to_packed(next_level)
+		if next_level != null:
+			await get_tree().process_frame
+			get_tree().change_scene_to_packed(next_level)
+		else:
+			print("next level is null!: " + str(next_level))
 	
 	

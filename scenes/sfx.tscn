@@ -18,3 +18,5 @@ stream = ExtResource("3_agiar")
 stream = ExtResource("4_agiar")
 volume_db = -1.824
 autoplay = true
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1705231209]

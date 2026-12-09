@@ -4,6 +4,9 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+@onready var check_block_above_area: Area2D = $Check_block_above_area
+
+var head_clear: bool = true
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -23,3 +26,20 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+	
+	
+	if self.global_position.y > 700:
+		print("too low")
+
+
+
+
+func _on_check_block_above_area_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("player"):
+		head_clear = false
+		print(head_clear)
+
+func _on_check_block_above_area_body_exited(body: Node2D) -> void:
+	if not body.is_in_group("player"):
+		head_clear = true
+		print(head_clear)

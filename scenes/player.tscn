@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://cuj8hurk8er7h" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bmwqj5ay61jfh" path="res://icon.svg" id="2_qhqgy"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 22.0
-height = 96.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(40, 121.51067)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(35, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=102956025 groups=["player"]]
 z_index = 1
@@ -13,11 +15,12 @@ script = ExtResource("1_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1177029311]
 position = Vector2(0, 1)
-shape = SubResource("CapsuleShape2D_g4v7s")
+scale = Vector2(1, 0.609)
+shape = SubResource("RectangleShape2D_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=128711206]
 position = Vector2(0.5000019, 1.0000038)
-scale = Vector2(0.3359375, 0.734375)
+scale = Vector2(0.3359375, 0.609)
 texture = ExtResource("2_qhqgy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=954555224]
@@ -27,3 +30,12 @@ limit_top = 1
 limit_right = 1199
 limit_bottom = 702
 position_smoothing_enabled = true
+
+[node name="Check_block_above_area" type="Area2D" parent="." unique_id=182963654]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Check_block_above_area" unique_id=612738780]
+position = Vector2(0.5, -39)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Check_block_above_area" to="." method="_on_check_block_above_area_body_entered"]
+[connection signal="body_exited" from="Check_block_above_area" to="." method="_on_check_block_above_area_body_exited"]

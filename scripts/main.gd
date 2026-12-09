@@ -89,6 +89,7 @@ var hold_start_time := 0.0
 var hold_threshold := .3
 var repeat_interval := 0.15
 var repeat_timer := 0.0
+var spawn_pos: Vector2
 
 @export_category("Block Movement")
 var fall_timer: float = 0
@@ -100,6 +101,9 @@ var fall_timer: float = 0
 
 
 @onready var player: CharacterBody2D = $Player
+
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -145,6 +149,7 @@ func _physics_process(delta: float) -> void:
 		
 			
 		if Input.is_action_just_released("ui_left"):
+			trigger_bomb_mechanic()
 			is_holding_left = false
 			
 		if Input.is_action_just_released("ui_right"):
@@ -180,8 +185,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("teleport"):
 		player.global_position = get_global_mouse_position()
 		print(player.global_position)
+		#
+	#if player.head_clear == false:
+		#teleport_player_to_spawn()
+		
 
 func start_new_game() -> void:
+	spawn_pos = player.global_position
+	
 	clear_tetromino()
 	clear_next_tetromino_preview()
 	
@@ -195,7 +206,8 @@ func start_new_game() -> void:
 		speed_text.text = "SPEED 
 		
 		" + str(round(1 / fall_interval * 10) )
-		#gommmeee eeee
+		
+
 	
 	is_holding_left = false
 	is_holding_right = false
@@ -363,3 +375,6 @@ func destroy_blocks_below() -> void:
 		clear_tetromino()
 		initialize_tetromino()
 		print("ur below")
+
+func teleport_player_to_spawn() -> void:
+	player.global_position = spawn_pos

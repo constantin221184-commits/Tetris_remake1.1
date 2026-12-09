@@ -12,6 +12,11 @@ resource_name = "BandPassFilter"
 [sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_j3pel"]
 resource_name = "Amplify"
 
+[sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_j3pel"]
+resource_name = "SpectrumAnalyzer"
+buffer_length = 3.1
+fft_size = 3
+
 [sub_resource type="AudioEffectDelay" id="AudioEffectDelay_j3pel"]
 resource_name = "Delay"
 
@@ -69,3 +74,5 @@ bus/0/effect/10/effect = SubResource("AudioEffectBandPassFilter_j3pel")
 bus/0/effect/10/enabled = false
 bus/0/effect/11/effect = SubResource("AudioEffectAmplify_j3pel")
 bus/0/effect/11/enabled = false
+bus/0/effect/12/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
+bus/0/effect/12/enabled = false

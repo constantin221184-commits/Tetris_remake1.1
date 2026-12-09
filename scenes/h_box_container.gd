@@ -3,7 +3,7 @@ extends VBoxContainer
 var menu_rows : int
 var difficulties: Array = ["TOO EASY", "EASY", "NORMAL", "HARD"]
 @export var available_levels: Array[PackedScene]
-var levels: Array[int] = [1, 2, 3]
+@export var levels: Array[int] = [1, 2, 3, 4]
 var difficulty_index: int = 0
 var current_row: int = 0
 
@@ -22,6 +22,9 @@ var current_row: int = 0
 var level_index: int = 0
 
 var multiply_value: float = .7
+
+@onready var main_menu: Control = $".."
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -117,10 +120,12 @@ func start_game() -> void:
 	
 	if GameHud.score_multiply != null:
 		GameHud.score_multiply = multiply_value
+		main_menu.multi = multiply_value
 		print(GameHud.score_multiply)
 		
 	if level_index >= 0 and level_index < available_levels.size() and available_levels[level_index] != null:
 		get_tree().change_scene_to_packed(available_levels[level_index])
 	
 	
+
 	

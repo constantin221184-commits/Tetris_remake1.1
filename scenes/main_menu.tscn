@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dgry0jo2bk47o" path="res://scenes/levels/level_2.tscn" id="4_oa1go"]
 [ext_resource type="PackedScene" uid="uid://e2ls2tnct0r7" path="res://scenes/levels/level_3.tscn" id="5_tbmy8"]
 [ext_resource type="LabelSettings" uid="uid://depkjoh61mses" path="res://main_font.res" id="6_oa1go"]
+[ext_resource type="PackedScene" uid="uid://6rfb8gwy2jit" path="res://scenes/levels/level_4.tscn" id="6_tbmy8"]
+[ext_resource type="PackedScene" uid="uid://bc277vet6jqoi" path="res://scenes/levels/level_5.tscn" id="7_jk1qb"]
 [ext_resource type="Texture2D" uid="uid://bkesdq87br7vy" path="res://art/arrow2.png" id="7_oa1go"]
 
 [node name="MainMenu" type="Control" unique_id=868890845]
@@ -25,7 +27,8 @@ offset_right = 908.22
 offset_bottom = 447.0
 theme_override_constants/separation = 94
 script = ExtResource("2_bqqt6")
-available_levels = Array[PackedScene]([ExtResource("3_rtw2f"), ExtResource("4_oa1go"), ExtResource("5_tbmy8")])
+available_levels = Array[PackedScene]([ExtResource("3_rtw2f"), ExtResource("4_oa1go"), ExtResource("5_tbmy8"), ExtResource("6_tbmy8"), ExtResource("7_jk1qb")])
+levels = Array[int]([1, 2, 3, 4, 5])
 arrow_padding = 32.0
 
 [node name="Difficulty_container" type="HBoxContainer" parent="HBoxContainer" unique_id=981594614]
