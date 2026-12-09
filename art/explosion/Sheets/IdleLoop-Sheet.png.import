@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fok8tkvs8u1w"
-path="res://.godot/imported/11.png-db02d0f767124bab1d69a50c1b1c2340.ctex"
+uid="uid://7duk3b2iun2d"
+path="res://.godot/imported/IdleLoop-Sheet.png-d5e386e48fe24708bf517fe01cf1fba8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/explosion/11.png"
-dest_files=["res://.godot/imported/11.png-db02d0f767124bab1d69a50c1b1c2340.ctex"]
+source_file="res://art/explosion/Sheets/IdleLoop-Sheet.png"
+dest_files=["res://.godot/imported/IdleLoop-Sheet.png-d5e386e48fe24708bf517fe01cf1fba8.ctex"]
 
 [params]
 

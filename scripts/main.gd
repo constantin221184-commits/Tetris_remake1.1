@@ -90,6 +90,7 @@ var hold_threshold := .3
 var repeat_interval := 0.15
 var repeat_timer := 0.0
 var spawn_pos: Vector2
+var is_game_running : bool = false
 
 @export_category("Block Movement")
 var fall_timer: float = 0
@@ -97,16 +98,16 @@ var fall_timer: float = 0
 @export var fast_fall_multiplier: float = 10.0
 
 @export_category("Fun Stuff")
-@export var bomb_radius: int = 3
 
 
 @onready var player: CharacterBody2D = $Player
 
 
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Events.player_hit.connect(die)
+	
 	speed_text = GameHud.get_node("FallSpeedLabel")
 	GameHud.visible = true
 
@@ -114,84 +115,91 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	var move_direction = Vector2i.ZERO
-	
-	destroy_blocks_below()
-	
-	if Input.is_action_just_pressed("ui_left"):
-		move_direction = Vector2i.LEFT
-		is_holding_left = true
-		hold_start_time = Time.get_ticks_msec() / 1000.0
-		repeat_timer = 0.0
-		
-		
-	elif Input.is_action_just_pressed("ui_right"):
-		move_direction = Vector2i.RIGHT
-		is_holding_right = true
-		hold_start_time = Time.get_ticks_msec() / 1000.0
-		repeat_timer = 0.0
-		
-	if is_holding_left and Input.is_action_pressed("ui_left"):
-		if Time.get_ticks_msec() / 1000.0 - hold_start_time >= hold_threshold:
-			repeat_timer += delta
-			if repeat_timer >= repeat_interval:
-				move_direction = Vector2i.LEFT
-				repeat_timer = 0.0
-		
-			
-	if is_holding_right and Input.is_action_pressed("ui_right"):
-		if Time.get_ticks_msec() / 1000.0 - hold_start_time >= hold_threshold:
-			repeat_timer += delta
-			if repeat_timer >= repeat_interval:
-				move_direction = Vector2i.RIGHT
-				repeat_timer = 0.0
-				
-		
-			
-		if Input.is_action_just_released("ui_left"):
-			trigger_bomb_mechanic()
-			is_holding_left = false
-			
-		if Input.is_action_just_released("ui_right"):
-			is_holding_right = false
-			
-	if not Input.is_action_pressed("ui_left") or Input.is_action_just_released("ui_left"):
-		is_holding_left = false
-	if not Input.is_action_pressed("ui_right") or Input.is_action_just_released("ui_right"):
-		is_holding_right = false
-	
-	if move_direction != Vector2i.ZERO:
-		move_tetromino(move_direction)
-	
-	if Input.is_action_just_pressed("ui_up"):
-		rotate_tetromino()
-		
-	var current_fall_interval = fall_interval
-	if Input.is_action_pressed("ui_down"):
-		current_fall_interval /= fast_fall_multiplier
-		
-	fall_timer += delta
-	if fall_timer >= current_fall_interval:
-		move_tetromino(Vector2i.DOWN)
-		fall_timer = 0
-		
-		
-	# bomb mechanic
-	
-	#if Input.is_action_just_pressed("bomb"):
-		#trigger_bomb_mechanic()
-		
-		# debug mode
-	if Input.is_action_just_pressed("teleport"):
-		player.global_position = get_global_mouse_position()
-		print(player.global_position)
-		#
-	#if player.head_clear == false:
-		#teleport_player_to_spawn()
+	if is_game_running:
+		var move_direction = Vector2i.ZERO
 		
 
+		destroy_blocks_below()
+		
+		if Input.is_action_just_pressed("ui_left"):
+			move_direction = Vector2i.LEFT
+			is_holding_left = true
+			hold_start_time = Time.get_ticks_msec() / 1000.0
+			repeat_timer = 0.0
+			
+			
+		elif Input.is_action_just_pressed("ui_right"):
+			move_direction = Vector2i.RIGHT
+			is_holding_right = true
+			hold_start_time = Time.get_ticks_msec() / 1000.0
+			repeat_timer = 0.0
+			
+		if is_holding_left and Input.is_action_pressed("ui_left"):
+			if Time.get_ticks_msec() / 1000.0 - hold_start_time >= hold_threshold:
+				repeat_timer += delta
+				if repeat_timer >= repeat_interval:
+					move_direction = Vector2i.LEFT
+					repeat_timer = 0.0
+			
+				
+		if is_holding_right and Input.is_action_pressed("ui_right"):
+			if Time.get_ticks_msec() / 1000.0 - hold_start_time >= hold_threshold:
+				repeat_timer += delta
+				if repeat_timer >= repeat_interval:
+					move_direction = Vector2i.RIGHT
+					repeat_timer = 0.0
+					
+			
+				
+			if Input.is_action_just_released("ui_left"):
+				is_holding_left = false
+				
+			if Input.is_action_just_released("ui_right"):
+				is_holding_right = false
+				
+		if not Input.is_action_pressed("ui_left") or Input.is_action_just_released("ui_left"):
+			is_holding_left = false
+		if not Input.is_action_pressed("ui_right") or Input.is_action_just_released("ui_right"):
+			is_holding_right = false
+		
+		if move_direction != Vector2i.ZERO:
+			move_tetromino(move_direction)
+		
+		if Input.is_action_just_pressed("ui_up"):
+			rotate_tetromino()
+			
+		var current_fall_interval = fall_interval
+		if Input.is_action_pressed("ui_down"):
+			current_fall_interval /= fast_fall_multiplier
+			
+		fall_timer += delta
+		if fall_timer >= current_fall_interval:
+			move_tetromino(Vector2i.DOWN)
+			fall_timer = 0
+			
+			
+		# bomb mechanic
+		
+		#if Input.is_action_just_pressed("bomb"):
+			#trigger_bomb_mechanic()
+			
+			# debug mode
+		if Input.is_action_just_pressed("teleport"):
+			player.global_position = get_global_mouse_position()
+			print(player.global_position)
+			#
+	
+		
+
+func _unhandled_input(event: InputEvent) -> void:
+	if $"/root/GameHud/GameOverLabel".visible == true:
+		if Input.is_action_just_pressed("ENTER"):
+			restart_level()
+
 func start_new_game() -> void:
+	
 	spawn_pos = player.global_position
+	is_game_running = true	
 	
 	clear_tetromino()
 	clear_next_tetromino_preview()
@@ -274,6 +282,7 @@ func move_tetromino(direction: Vector2i) -> void:
 			next_piece_atlas = Vector2i(all_tetrominos.find(next_tetromino_type), 0)
 			clear_next_tetromino_preview()
 			initialize_tetromino()
+			is_game_over()
 		
 func land_tetromino() -> void:
 	for i in active_tetromino:
@@ -342,29 +351,38 @@ func is_within_bounds(pos: Vector2i) -> bool:
 	var tile_id = board_layer.get_cell_source_id(pos)
 	return tile_id == -1
 
-#func update_score_text() -> void:
-	#score_text.text = str(score)
+func is_game_over() -> void:
+	for i in active_tetromino:
+		if not is_within_bounds(i + current_position):
+			land_tetromino()
+			$"/root/GameHud/GameOverLabel".visible = true
+			is_game_running = false
+			player.can_move = false
+			
+func die() -> void:
+	land_tetromino()
+	$"/root/GameHud/GameOverLabel".visible = true
+	is_game_running = false
+	player.can_move = false
 
-const explosion_scene = preload("res://ui_scenes/explosion_sprite.tscn")
-
-func trigger_bomb_mechanic() -> void:
-	
-	if player != null and board_layer != null:
-		var player_location = board_layer.local_to_map(board_layer.to_local(player.global_position))
-		var local_pos := board_layer.to_local(player.global_position)
-		var center_tetromino := board_layer.local_to_map(local_pos) 
-		
-		for dx in range(-bomb_radius, bomb_radius + 1):
-			for dy in range(-bomb_radius, bomb_radius + 1):
-				var target_tetromino := center_tetromino + Vector2i(dx, dy)
-				if board_layer.get_cell_source_id(target_tetromino) != -1:
-					board_layer.erase_cell(target_tetromino)
-					
-		var explosion := explosion_scene.instantiate()
-		explosion.global_position = player.global_position
-		get_tree().current_scene.add_child(explosion)
-		#sounds
-		
+#func trigger_bomb_mechanic() -> void:
+	#
+	#if player != null and board_layer != null:
+		#var player_location = board_layer.local_to_map(board_layer.to_local(player.global_position))
+		#var local_pos := board_layer.to_local(player.global_position)
+		#var center_tetromino := board_layer.local_to_map(local_pos) 
+		#
+		#for dx in range(-bomb_radius, bomb_radius + 1):
+			#for dy in range(-bomb_radius, bomb_radius + 1):
+				#var target_tetromino := center_tetromino + Vector2i(dx, dy)
+				#if board_layer.get_cell_source_id(target_tetromino) != -1:
+					#board_layer.erase_cell(target_tetromino)
+					#
+		#var explosion := explosion_scene.instantiate()
+		#explosion.global_position = player.global_position
+		#get_tree().current_scene.add_child(explosion)
+		##sounds
+		#
 		
 #func ghost_tetromino() -> void:
 	#var ghost_position 
@@ -378,3 +396,7 @@ func destroy_blocks_below() -> void:
 
 func teleport_player_to_spawn() -> void:
 	player.global_position = spawn_pos
+	
+func restart_level() -> void:
+	get_tree().reload_current_scene()
+	

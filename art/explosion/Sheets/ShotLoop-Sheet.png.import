@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpybire66ojjv"
-path="res://.godot/imported/6.png-22a13a886c5b89bebc6079c393abbf28.ctex"
+uid="uid://b7664lgbqih8d"
+path="res://.godot/imported/ShotLoop-Sheet.png-cf84d36b8847694e87ec37bc75de4fa0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/explosion/6.png"
-dest_files=["res://.godot/imported/6.png-22a13a886c5b89bebc6079c393abbf28.ctex"]
+source_file="res://art/explosion/Sheets/ShotLoop-Sheet.png"
+dest_files=["res://.godot/imported/ShotLoop-Sheet.png-cf84d36b8847694e87ec37bc75de4fa0.ctex"]
 
 [params]
 

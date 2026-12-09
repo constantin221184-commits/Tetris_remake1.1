@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://723d1n31jtvn"
-path="res://.godot/imported/2.png-3a61f9abb36ab09259d89c350d490e01.ctex"
+uid="uid://b0303tiiks5ou"
+path="res://.godot/imported/ShootAntecipation-Sheet.png-e4ec4b9045c87324f555e375feae7b3b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/explosion/2.png"
-dest_files=["res://.godot/imported/2.png-3a61f9abb36ab09259d89c350d490e01.ctex"]
+source_file="res://art/explosion/Sheets/ShootAntecipation-Sheet.png"
+dest_files=["res://.godot/imported/ShootAntecipation-Sheet.png-e4ec4b9045c87324f555e375feae7b3b.ctex"]
 
 [params]
 

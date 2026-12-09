@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hahvfoqimwmb" path="res://ui_scenes/game_hud.gd" id="1_gtnmc"]
 [ext_resource type="LabelSettings" uid="uid://depkjoh61mses" path="res://main_font.res" id="2_gtnmc"]
+[ext_resource type="FontFile" uid="uid://btpsimeg0qnht" path="res://art/PressStart2P-Regular.ttf" id="3_pjoaa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -53,16 +54,46 @@ text = "Speed 0"
 label_settings = ExtResource("2_gtnmc")
 
 [node name="GameOverLabel" type="Label" parent="." unique_id=1280668548]
-visible = false
-layout_mode = 0
-offset_left = 310.0
-offset_top = 273.0
-offset_right = 844.0
-offset_bottom = 401.0
-theme_override_colors/font_color = Color(0.8216956, 0.18890688, 0.15083024, 1)
-theme_override_font_sizes/font_size = 93
+z_index = 98
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = -64.0
+offset_right = 267.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8608112, 0, 0.11860094, 1)
+theme_override_fonts/font = ExtResource("3_pjoaa")
+theme_override_font_sizes/font_size = 57
 text = "GAME OVER"
-label_settings = ExtResource("2_gtnmc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="GameOverLabel" unique_id=2052573338]
+z_index = 98
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -266.0
+offset_top = -26.0
+offset_right = 268.0
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8646751, 0.86467516, 0.8646751, 1)
+theme_override_fonts/font = ExtResource("3_pjoaa")
+theme_override_font_sizes/font_size = 16
+text = "press Enter to retry"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Multiply_label" type="Label" parent="." unique_id=329705293]
 layout_mode = 0

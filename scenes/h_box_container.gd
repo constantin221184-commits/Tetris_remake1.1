@@ -1,9 +1,9 @@
 extends VBoxContainer
 
 var menu_rows : int
-var difficulties: Array = ["TOO EASY", "EASY", "NORMAL", "HARD"]
+var difficulties: Array = ["EASY (0.7x)", "NORMAL (1.5x)", "HARD (2.5x)", "IMPOSSIBLE (3.5x)"]
 @export var available_levels: Array[PackedScene]
-@export var levels: Array[int] = [1, 2, 3, 4]
+@export var levels: Array[int] = [1, 2, 3, 4, 5, 6]
 var difficulty_index: int = 0
 var current_row: int = 0
 
@@ -11,7 +11,9 @@ var current_row: int = 0
 
 @onready var right_arrow: TextureRect = $"../RightArrow"
 
+
 @onready var difficulty_label: Label = $Difficulty_container/Value_label
+
 @onready var level_label: Label = $Level_container/Level_Value_label
 @onready var multiply_label: Label
 

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b1ya6ssd71vx1"]
+
+[ext_resource type="Script" uid="uid://bs2ohnkxyhmyx" path="res://score_count.gd" id="1_8q1tb"]
+
+[node name="ScoreCount" type="Node" unique_id=2021990729]
+script = ExtResource("1_8q1tb")
+levels = [null, null, null, null, null, null, null, null]
+
+[node name="Timer" type="Timer" parent="." unique_id=102771528]
