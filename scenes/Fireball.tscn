@@ -192,7 +192,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(10, 10)
+size = Vector2(6, 6.666667)
 
 [node name="Fireball" type="AnimatedSprite2D" unique_id=937399281]
 scale = Vector2(3, 3)
@@ -200,7 +200,7 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"explode"
 autoplay = "creation"
 script = ExtResource("4_arubn")
-move_speed = null
+move_speed = 170
 
 [node name="CallWait" type="Timer" parent="." unique_id=1934164209]
 wait_time = 0.8

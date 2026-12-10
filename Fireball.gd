@@ -6,6 +6,8 @@ extends AnimatedSprite2D
 var should_move: bool = false
 
 @export var move_speed: int = 200
+@onready var hit_area: Area2D = $HitArea
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,8 +36,10 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 		
 
 func explode() -> void:
+	
 	self.play("explode")
 	should_move = false
+	hit_area.queue_free()
 
 
 func _on_animation_finished() -> void:

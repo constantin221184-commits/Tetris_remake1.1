@@ -16,7 +16,7 @@ extends CanvasLayer
 
 enum Preset { LIVING_ROOM_TV, OLD_TV, ARCADE, GREEN_MONITOR, AMBER_MONITOR, SUBTLE }
 
-const SHADER := preload("res://addons/almios_crt_lite/crt_lite.gdshader")
+const SHADER := preload("res://shader/crt_lite.gdshader")
 
 ## Turns the effect on and off.
 @export var enabled := true:
