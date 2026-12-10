@@ -34,7 +34,7 @@ offset_bottom = 447.0
 theme_override_constants/separation = 94
 script = ExtResource("2_bqqt6")
 available_levels = Array[PackedScene]([ExtResource("3_rtw2f"), ExtResource("4_oa1go"), ExtResource("5_tbmy8"), ExtResource("6_tbmy8"), ExtResource("7_jk1qb"), ExtResource("8_5dd4i"), ExtResource("9_flqon"), ExtResource("10_7b55j"), ExtResource("11_5pajh"), ExtResource("12_j7ex8")])
-levels = Array[int]([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+levels = Array[int]([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
 arrow_padding = 32.0
 
 [node name="Difficulty_container" type="HBoxContainer" parent="HBoxContainer" unique_id=981594614]

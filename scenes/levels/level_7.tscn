@@ -29,8 +29,6 @@ next_level = ExtResource("5_hq5i0")
 script = ExtResource("6_hq5i0")
 should_spawn_fireballs = true
 fireball_height_y = 64.0
-far_l = 64
-far_r = 1000
 
 [node name="Fireball_cooldown" type="Timer" parent="." unique_id=1310040278]
 wait_time = 0.5
