@@ -106,7 +106,7 @@ var fall_timer: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Events.player_hit.connect(teleport_player_to_spawn)
+	Events.player_hit.connect(die)
 	
 	speed_text = GameHud.get_node("FallSpeedLabel")
 	GameHud.visible = true
@@ -400,7 +400,3 @@ func teleport_player_to_spawn() -> void:
 func restart_level() -> void:
 	get_tree().reload_current_scene()
 	
-
-
-func _on_fireball_cooldown_timeout() -> void:
-	pass # Replace with function body.

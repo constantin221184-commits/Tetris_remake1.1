@@ -28,6 +28,7 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 	explode()
 	if body.is_in_group("player"):
 		move_speed = 0
+		
 		Events.player_hit.emit()
 		print("death")
 		

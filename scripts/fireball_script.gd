@@ -14,8 +14,8 @@ func _process(delta: float) -> void:
 var fireball = preload("res://scenes/Fireball.tscn")
 @export var fireball_height_y: float = 2
 
-@export var far_l : int = 219
-@export var far_r : int = 1000
+@export var far_l : int
+@export var far_r : int
 
 
 func _on_fireball_cooldown_timeout() -> void:
