@@ -58,3 +58,4 @@ func _on_check_block_above_area_body_exited(body: Node2D) -> void:
 func _on_wait_timer_timeout() -> void:
 	self.global_position = spawn_pos
 	velocity = Vector2.ZERO
+	

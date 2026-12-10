@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://fm76jsrdsis0" path="res://scenes/player.tscn" id="2_fi56y"]
 [ext_resource type="PackedScene" uid="uid://bexswr7g6cs06" path="res://scenes/finish_zone.tscn" id="3_hldbq"]
 [ext_resource type="Script" uid="uid://21fx28sktgwg" path="res://scripts/main.gd" id="4_fsnos"]
+[ext_resource type="PackedScene" uid="uid://c2kc3fc7lxjss" path="res://scenes/timer.tscn" id="5_fi56y"]
 
 [sub_resource type="PackedScene" id="PackedScene_l37oo"]
 _bundled = {
@@ -52,3 +53,6 @@ position = Vector2(88, 476)
 [node name="Finish_zone" parent="." unique_id=314072736 instance=ExtResource("3_hldbq")]
 position = Vector2(-42, 1)
 next_level = SubResource("PackedScene_mxx4w")
+
+[node name="Timer" parent="." unique_id=1488697115 instance=ExtResource("5_fi56y")]
+current_level = 5

@@ -102,6 +102,7 @@ var fall_timer: float = 0
 
 
 @onready var player: CharacterBody2D = $Player
+@onready var timer: Control = $Timer
 
 
 
@@ -207,7 +208,6 @@ func start_new_game() -> void:
 	clear_tetromino()
 	clear_next_tetromino_preview()
 	
-	count_time_up()
 	
 	GameHud.visible = true
 	
@@ -366,6 +366,9 @@ func is_game_over() -> void:
 			is_game_running = false
 			player.can_move = false
 			
+			timer.stop_timer()
+			
+			
 func die() -> void:
 	#land_tetromino()
 	$"/root/GameHud/GameOverLabel".visible = true
@@ -409,10 +412,3 @@ func teleport_player_to_spawn() -> void:
 func restart_level() -> void:
 	get_tree().reload_current_scene()
 	
-#------------------------------- TIMER ---------------------------------
-
-var current_time: float
-var best_timer: float
-
-func count_time_up() -> void:
-	pass
