@@ -136,7 +136,7 @@ func _physics_process(delta: float) -> void:
 			
 		if is_holding_left and Input.is_action_pressed("ui_left"):
 			if Time.get_ticks_msec() / 1000.0 - hold_start_time >= hold_threshold:
-				repeat_timer += delta
+				repeat_timer += delta * GameHud.score_multiply
 				if repeat_timer >= repeat_interval:
 					move_direction = Vector2i.LEFT
 					repeat_timer = 0.0
@@ -191,10 +191,12 @@ func _physics_process(delta: float) -> void:
 	
 		
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if $"/root/GameHud/GameOverLabel".visible == true:
 		if Input.is_action_just_pressed("ENTER"):
 			restart_level()
+			Sfx.restart_sound.pitch_scale = randf_range(0.8, 1.2)
+			Sfx.restart_sound.play()
 
 func start_new_game() -> void:
 	
@@ -265,6 +267,8 @@ func rotate_tetromino() -> void:
 		rotation_index = (rotation_index -1) % 4
 		active_tetromino = current_tetromino_type[rotation_index]
 		render_tetromino(active_tetromino, current_position, piece_atlas)
+		Sfx.rotate_block_sound.pitch_scale = randf_range(0.8, 1.2)
+		Sfx.rotate_block_sound.play()
 	
 	
 func move_tetromino(direction: Vector2i) -> void:
@@ -360,10 +364,12 @@ func is_game_over() -> void:
 			player.can_move = false
 			
 func die() -> void:
-	land_tetromino()
+	#land_tetromino()
 	$"/root/GameHud/GameOverLabel".visible = true
 	is_game_running = false
 	player.can_move = false
+	Sfx.death_sound.pitch_scale = randf_range(0.8, 1.2)
+	Sfx.death_sound.play()
 
 #func trigger_bomb_mechanic() -> void:
 	#

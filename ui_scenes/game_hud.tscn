@@ -15,6 +15,7 @@ border_color = Color(0.2231029, 0.2231029, 0.22310287, 1)
 [sub_resource type="SystemFont" id="SystemFont_6761a"]
 
 [node name="GameHUD" type="Control" unique_id=1937133791]
+z_index = 99
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

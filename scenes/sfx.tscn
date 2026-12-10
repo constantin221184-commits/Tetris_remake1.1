@@ -4,6 +4,10 @@
 [ext_resource type="AudioStream" uid="uid://c5njlty4mx1ac" path="res://sfx/P10-2 - Stomp Combo 2.wav" id="1_3b1dl"]
 [ext_resource type="AudioStream" uid="uid://dec84xtlwt6fl" path="res://sfx/chisper-8-bit-power-up-634760.mp3" id="3_agiar"]
 [ext_resource type="AudioStream" uid="uid://c5gqvg4u55dud" path="res://sfx/movingrightalong.wav" id="4_agiar"]
+[ext_resource type="AudioStream" uid="uid://cs3hgoulq03j6" path="res://sfx/04-ball-hits-paddle.wav" id="5_g4ugh"]
+[ext_resource type="AudioStream" uid="uid://b0ebeuvq45ely" path="res://sfx/Ouch__004.wav" id="5_sqrre"]
+[ext_resource type="AudioStream" uid="uid://d7euhmfhtvxb" path="res://sfx/SFX_03_Confirm.wav" id="7_kysc4"]
+[ext_resource type="AudioStream" uid="uid://cs0g5auw3655" path="res://sfx/SFX_22_Back_in_Room.wav" id="8_sqrre"]
 
 [node name="SFX" type="Node" unique_id=505543152]
 script = ExtResource("1_2okqn")
@@ -16,7 +20,25 @@ stream = ExtResource("3_agiar")
 
 [node name="Main_music" type="AudioStreamPlayer" parent="." unique_id=640854081]
 stream = ExtResource("4_agiar")
-volume_db = -1.824
+volume_db = -3.75
 autoplay = true
 
 [node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1705231209]
+stream = ExtResource("5_sqrre")
+volume_db = -2.889
+pitch_scale = 1.25
+
+[node name="ChangeSound" type="AudioStreamPlayer" parent="." unique_id=448789738]
+stream = ExtResource("5_g4ugh")
+volume_db = 0.963
+
+[node name="ConfirmSound" type="AudioStreamPlayer" parent="." unique_id=86150874]
+stream = ExtResource("7_kysc4")
+volume_db = -3.852
+
+[node name="Rotate_block_sound" type="AudioStreamPlayer" parent="." unique_id=713018474]
+volume_db = -2.889
+
+[node name="Restart_sound" type="AudioStreamPlayer" parent="." unique_id=1699939624]
+stream = ExtResource("8_sqrre")
+volume_db = -2.889

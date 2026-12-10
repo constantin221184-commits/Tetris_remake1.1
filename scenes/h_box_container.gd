@@ -89,6 +89,7 @@ func update_texts() -> void:
 		if difficulty_index > 0:
 			multiply_label.text = "(x" + str(difficulty_index + .5) + ")"
 			multiply_value = (difficulty_index + .5)
+			Sfx.change_sound.play()
 	
 		else:
 			multiply_label.text = "(x0.7)"
@@ -127,6 +128,7 @@ func start_game() -> void:
 		
 	if level_index >= 0 and level_index < available_levels.size() and available_levels[level_index] != null:
 		get_tree().change_scene_to_packed(available_levels[level_index])
+		Sfx.confirm_sound.play()
 	
 	
 
