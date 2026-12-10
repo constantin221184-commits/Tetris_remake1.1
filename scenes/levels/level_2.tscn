@@ -21,5 +21,5 @@ tile_set = ExtResource("1_3bmlt")
 position = Vector2(88, 476)
 
 [node name="Finish_zone" parent="." unique_id=314072736 instance=ExtResource("4_fiq81")]
-position = Vector2(32, -129)
+position = Vector2(26, -130)
 next_level = ExtResource("5_l37oo")

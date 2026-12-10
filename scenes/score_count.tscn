@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1ya6ssd71vx1"]
 
-[ext_resource type="Script" uid="uid://bs2ohnkxyhmyx" path="res://score_count.gd" id="1_8q1tb"]
+[ext_resource type="Script" uid="uid://bs2ohnkxyhmyx" path="res://scripts/score_count.gd" id="1_8q1tb"]
 
 [node name="ScoreCount" type="Node" unique_id=2021990729]
 script = ExtResource("1_8q1tb")

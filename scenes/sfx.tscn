@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dq0oyhoslftp6"]
 
-[ext_resource type="Script" uid="uid://b1rnq6a68kgpi" path="res://scenes/sfx.gd" id="1_2okqn"]
+[ext_resource type="Script" uid="uid://b1rnq6a68kgpi" path="res://scripts/sfx.gd" id="1_2okqn"]
 [ext_resource type="AudioStream" uid="uid://c5njlty4mx1ac" path="res://sfx/P10-2 - Stomp Combo 2.wav" id="1_3b1dl"]
 [ext_resource type="AudioStream" uid="uid://dec84xtlwt6fl" path="res://sfx/chisper-8-bit-power-up-634760.mp3" id="3_agiar"]
 [ext_resource type="AudioStream" uid="uid://c5gqvg4u55dud" path="res://sfx/movingrightalong.wav" id="4_agiar"]

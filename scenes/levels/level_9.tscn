@@ -23,7 +23,7 @@ tile_set = ExtResource("1_sd2du")
 position = Vector2(88, 476)
 
 [node name="Finish_zone" parent="." unique_id=314072736 instance=ExtResource("3_ltlq2")]
-position = Vector2(286, -157)
+position = Vector2(278, -156)
 next_level = ExtResource("4_sd2du")
 
 [node name="Fireball_script" type="Node2D" parent="." unique_id=1181614638]

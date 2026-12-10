@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://bexswr7g6cs06"]
 
-[ext_resource type="Script" uid="uid://dyexklapi7rya" path="res://scenes/finish_zone.gd" id="1_6inou"]
+[ext_resource type="Script" uid="uid://dyexklapi7rya" path="res://scripts/finish_zone.gd" id="1_6inou"]
+[ext_resource type="PackedScene" uid="uid://cwv47kgpfe7xt" path="res://scenes/portal.tscn" id="2_w70np"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(34.75, 159.75)
+size = Vector2(48.75, 159.75)
 
 [node name="Finish_zone" type="Area2D" unique_id=314072736]
 script = ExtResource("1_6inou")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1638323741]
-position = Vector2(847.375, 463.875)
+position = Vector2(848, 464)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Portal" parent="." unique_id=2102175623 instance=ExtResource("2_w70np")]
+position = Vector2(849.99994, 448)
+scale = Vector2(3.675, 3.675)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

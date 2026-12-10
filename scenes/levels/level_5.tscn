@@ -50,5 +50,5 @@ tile_set = ExtResource("1_laj7o")
 position = Vector2(88, 476)
 
 [node name="Finish_zone" parent="." unique_id=314072736 instance=ExtResource("3_hldbq")]
-position = Vector2(-34, 1)
+position = Vector2(-42, 1)
 next_level = SubResource("PackedScene_mxx4w")

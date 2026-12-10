@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brx3uthes6o4q"]
 
-[ext_resource type="Script" uid="uid://bstle1wy5xl1n" path="res://scenes/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Script" uid="uid://dp2drn8l0vw5t" path="res://scenes/h_box_container.gd" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://bstle1wy5xl1n" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Script" uid="uid://dp2drn8l0vw5t" path="res://scripts/h_box_container.gd" id="2_bqqt6"]
 [ext_resource type="PackedScene" uid="uid://daf1riapliwqh" path="res://scenes/levels/level_1.tscn" id="3_rtw2f"]
 [ext_resource type="PackedScene" uid="uid://dgry0jo2bk47o" path="res://scenes/levels/level_2.tscn" id="4_oa1go"]
 [ext_resource type="PackedScene" uid="uid://e2ls2tnct0r7" path="res://scenes/levels/level_3.tscn" id="5_tbmy8"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cj722ml2qgf4" path="res://scenes/levels/level_7.tscn" id="9_flqon"]
 [ext_resource type="PackedScene" uid="uid://15sh5bdmi14u" path="res://scenes/levels/level_8.tscn" id="10_7b55j"]
 [ext_resource type="PackedScene" uid="uid://bwln0q7wyqlsp" path="res://scenes/levels/level_9.tscn" id="11_5pajh"]
-[ext_resource type="Script" uid="uid://b2dlo8fo4nqul" path="res://scenes/current_bugs.gd" id="11_lgwnu"]
+[ext_resource type="Script" uid="uid://b2dlo8fo4nqul" path="res://scripts/current_bugs.gd" id="11_lgwnu"]
 [ext_resource type="PackedScene" uid="uid://b7id6glcrsxmx" path="res://scenes/levels/level_10.tscn" id="12_j7ex8"]
 
 [node name="MainMenu" type="Control" unique_id=868890845]

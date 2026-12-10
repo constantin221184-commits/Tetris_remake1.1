@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://seprer4b3mfu"]
 
-[ext_resource type="Script" uid="uid://hahvfoqimwmb" path="res://ui_scenes/game_hud.gd" id="1_gtnmc"]
+[ext_resource type="Script" uid="uid://hahvfoqimwmb" path="res://scripts/game_hud.gd" id="1_gtnmc"]
 [ext_resource type="LabelSettings" uid="uid://depkjoh61mses" path="res://main_font.res" id="2_gtnmc"]
 [ext_resource type="FontFile" uid="uid://btpsimeg0qnht" path="res://art/PressStart2P-Regular.ttf" id="3_pjoaa"]
 
@@ -13,9 +13,10 @@ border_width_bottom = 8
 border_color = Color(0.2231029, 0.2231029, 0.22310287, 1)
 
 [sub_resource type="SystemFont" id="SystemFont_6761a"]
+subpixel_positioning = 0
 
 [node name="GameHUD" type="Control" unique_id=1937133791]
-z_index = 99
+z_index = 90
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

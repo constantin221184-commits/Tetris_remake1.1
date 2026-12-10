@@ -92,6 +92,7 @@ var repeat_timer := 0.0
 var spawn_pos: Vector2
 var is_game_running : bool = false
 
+
 @export_category("Block Movement")
 var fall_timer: float = 0
 @export var fall_interval: float = 1.0
@@ -115,10 +116,10 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+
 	if is_game_running:
 		var move_direction = Vector2i.ZERO
 		
-
 		destroy_blocks_below()
 		
 		if Input.is_action_just_pressed("ui_left"):
@@ -205,6 +206,8 @@ func start_new_game() -> void:
 	
 	clear_tetromino()
 	clear_next_tetromino_preview()
+	
+	count_time_up()
 	
 	GameHud.visible = true
 	
@@ -406,3 +409,10 @@ func teleport_player_to_spawn() -> void:
 func restart_level() -> void:
 	get_tree().reload_current_scene()
 	
+#------------------------------- TIMER ---------------------------------
+
+var current_time: float
+var best_timer: float
+
+func count_time_up() -> void:
+	pass

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://xhkhmvkb37vb" path="res://art/explosion/Sheets/Creation-Sheet.png" id="1_arubn"]
 [ext_resource type="Texture2D" uid="uid://chiwvea6g85gm" path="res://art/explosion/Sheets/Explode-Sheet.png" id="2_v6c2k"]
 [ext_resource type="Texture2D" uid="uid://7duk3b2iun2d" path="res://art/explosion/Sheets/IdleLoop-Sheet.png" id="3_rfmch"]
-[ext_resource type="Script" uid="uid://cuxhpmtdxk64u" path="res://Fireball.gd" id="4_arubn"]
+[ext_resource type="Script" uid="uid://cuxhpmtdxk64u" path="res://scripts/Fireball.gd" id="4_arubn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_arubn"]
 atlas = ExtResource("1_arubn")
