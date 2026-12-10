@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://cyj3h32uvmx7i" path="res://scenes/levels/level_10.tscn" id="4_sd2du"]
 [ext_resource type="Script" uid="uid://cja6gy5btt5ug" path="res://scripts/fireball_script.gd" id="5_m2cpo"]
 
-
 [node name="level_9" type="Node2D" unique_id=341522194]
 script = ExtResource("1_6v45j")
 fall_interval = 0.6
