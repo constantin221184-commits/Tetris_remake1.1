@@ -7,12 +7,14 @@ const JUMP_VELOCITY = -400.0
 @onready var check_block_above_area: Area2D = $Check_block_above_area
 @onready var wait_timer: Timer = $Check_block_above_area/WaitTimer
 
+@onready var player_sprite: AnimatedSprite2D = $Player_sprite
 
 var head_clear: bool = true
 var spawn_pos: Vector2
 
 var can_move : bool = true
 
+var is_moving: bool = false
 func _ready() -> void:
 	spawn_pos = global_position
 
@@ -41,6 +43,18 @@ func _physics_process(delta: float) -> void:
 		if self.global_position.y > 700:
 			if spawn_pos != null:
 				self.global_position = spawn_pos
+				
+				
+		if velocity.length() > 10.0 and velocity.y == 0:
+			player_sprite.play("walk")
+		else:
+			player_sprite.play("idle")
+		
+		if velocity.x != 0:
+			player_sprite.play("walk")
+			player_sprite.flip_h = velocity.x < 0
+		elif velocity.y != 0:
+			player_sprite.play("jump")
 
 
 

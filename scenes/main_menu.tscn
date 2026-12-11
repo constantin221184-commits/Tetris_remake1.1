@@ -29,9 +29,9 @@ script = ExtResource("1_ekxnf")
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1630595989]
 layout_mode = 1
 offset_left = 312.0
-offset_top = 199.0
+offset_top = 146.0
 offset_right = 908.22
-offset_bottom = 447.0
+offset_bottom = 557.0
 theme_override_constants/separation = 94
 script = ExtResource("2_bqqt6")
 available_levels = Array[PackedScene]([ExtResource("3_rtw2f"), ExtResource("4_oa1go"), ExtResource("5_tbmy8"), ExtResource("6_tbmy8"), ExtResource("7_jk1qb"), ExtResource("8_5dd4i"), ExtResource("9_flqon"), ExtResource("10_7b55j"), ExtResource("11_5pajh"), ExtResource("12_j7ex8")])
@@ -119,3 +119,12 @@ texture = ExtResource("7_oa1go")
 
 [node name="CURRENT_BUGS" type="Node" parent="." unique_id=1432304601]
 script = ExtResource("11_lgwnu")
+
+[node name="info_text" type="Label" parent="." unique_id=872476443]
+layout_mode = 0
+offset_left = 648.0
+offset_top = 673.0
+offset_right = 1148.0
+offset_bottom = 696.0
+theme_override_fonts/font = ExtResource("14_5pajh")
+text = "(progress wont be saved!)"
