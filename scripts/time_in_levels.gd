@@ -20,7 +20,15 @@ func set_time(level: int, time: float) -> void:
 	var rounded_time = round(hundred_time)
 	
 	time = rounded_time / 100
-	best_times[index] = format_time(time)
+	
+	var last_value = best_times[index]
+	var current_value = format_time(time)
+	
+	if last_value != "00:00:00":
+		if current_value < last_value:
+			best_times[index] = format_time(time)
+	else:
+		best_times[index] = format_time(time)
 	
 	print(best_times[index])
 	

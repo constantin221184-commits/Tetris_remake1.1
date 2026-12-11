@@ -143,8 +143,10 @@ func update_time() -> void:
 	if times_array[level_index] == "00:00:00" or times_array[level_index].is_empty():
 		reset_label()
 		
+	var current_value = times_array[level_index]
 	if level_index >= 0 and level_index < times_array.size():
-		best_time_value_label.text = times_array[level_index]
+		if current_value > "00:00:00":
+			best_time_value_label.text = times_array[level_index]
 
 func reset_label() -> void:
 	best_time_value_label.text = "00:00:00"
