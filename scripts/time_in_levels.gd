@@ -1,6 +1,6 @@
 extends Node
 
-var best_times : Array[float] = [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+var best_times : Array[String] = ["00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,8 +8,10 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
+
+
 
 func set_time(level: int, time: float) -> void:
 	var index = level - 1
@@ -18,7 +20,14 @@ func set_time(level: int, time: float) -> void:
 	var rounded_time = round(hundred_time)
 	
 	time = rounded_time / 100
-	best_times[index] = time
+	best_times[index] = format_time(time)
 	
-	print(best_times)
+	print(best_times[index])
 	
+	
+	
+func format_time(t: float) -> String:
+	var msec := int(fmod(t, 1) * 100)
+	var seconds := int(fmod(t, 60))
+	var minutes := int(fmod(t, 3600) / 60)
+	return "%02d:%02d:%02d" % [minutes, seconds, msec]

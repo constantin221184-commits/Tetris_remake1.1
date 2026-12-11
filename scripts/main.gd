@@ -366,7 +366,11 @@ func is_game_over() -> void:
 			is_game_running = false
 			player.can_move = false
 			
-			timer.stop_timer()
+			Sfx.death_sound.pitch_scale = randf_range(0.8, 1.2)
+			Sfx.death_sound.play()
+			
+			if timer != null:
+				timer.stop_timer()
 			
 			
 func die() -> void:

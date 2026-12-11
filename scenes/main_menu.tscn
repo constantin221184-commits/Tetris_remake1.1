@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bwln0q7wyqlsp" path="res://scenes/levels/level_9.tscn" id="11_5pajh"]
 [ext_resource type="Script" uid="uid://b2dlo8fo4nqul" path="res://scripts/current_bugs.gd" id="11_lgwnu"]
 [ext_resource type="PackedScene" uid="uid://b7id6glcrsxmx" path="res://scenes/levels/level_10.tscn" id="12_j7ex8"]
+[ext_resource type="FontFile" uid="uid://btpsimeg0qnht" path="res://art/PressStart2P-Regular.ttf" id="14_5pajh"]
 
 [node name="MainMenu" type="Control" unique_id=868890845]
 layout_mode = 3
@@ -34,7 +35,6 @@ offset_bottom = 447.0
 theme_override_constants/separation = 94
 script = ExtResource("2_bqqt6")
 available_levels = Array[PackedScene]([ExtResource("3_rtw2f"), ExtResource("4_oa1go"), ExtResource("5_tbmy8"), ExtResource("6_tbmy8"), ExtResource("7_jk1qb"), ExtResource("8_5dd4i"), ExtResource("9_flqon"), ExtResource("10_7b55j"), ExtResource("11_5pajh"), ExtResource("12_j7ex8")])
-levels = Array[int]([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
 arrow_padding = 32.0
 
 [node name="Difficulty_container" type="HBoxContainer" parent="HBoxContainer" unique_id=981594614]
@@ -78,6 +78,29 @@ custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "START GAME"
 label_settings = ExtResource("6_oa1go")
+
+[node name="Times_container" type="HBoxContainer" parent="HBoxContainer" unique_id=1053677613]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Text_label" type="Label" parent="HBoxContainer/Times_container" unique_id=448786252]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Best time:     
+"
+label_settings = ExtResource("6_oa1go")
+
+[node name="Best_time_Value_label" type="Label" parent="HBoxContainer/Times_container" unique_id=735661903]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("14_5pajh")
+theme_override_font_sizes/font_size = 21
+text = "00:00:00
+"
+horizontal_alignment = 1
 
 [node name="LeftArrow" type="TextureRect" parent="." unique_id=986440960]
 layout_mode = 0

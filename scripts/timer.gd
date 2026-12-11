@@ -25,5 +25,7 @@ func _process(delta: float) -> void:
 	$CanvasLayer/Panel/HBoxContainer/Msecs.text = "%02d" % msec
 
 func stop_timer() -> void:
-	set_process(false)
 	TimeInLevels.set_time(current_level, time)
+	
+	set_process(false)
+	

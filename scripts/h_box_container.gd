@@ -1,9 +1,9 @@
 extends VBoxContainer
 
 var menu_rows : int
-var difficulties: Array = ["EASY (0.7x)", "NORMAL (1.5x)", "HARD (2.5x)", "IMPOSSIBLE (3.5x)"]
+var difficulties: Array = ["EASY (0.7x)", "NORMAL (1.5x)", "HARD (2.5x)", "CRANKED TO 11 (3.5x)"]
 @export var available_levels: Array[PackedScene]
-@export var levels: Array[int] = [1, 2, 3, 4, 5, 6]
+@export var levels: Array[int] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 var difficulty_index: int = 0
 var current_row: int = 0
 
@@ -20,6 +20,9 @@ var current_row: int = 0
 @onready var h_box_container: VBoxContainer = $"."
 
 @export var arrow_padding: float = 16.0
+
+@onready var best_time_value_label: Label = $Times_container/Best_time_Value_label
+
 
 var level_index: int = 0
 
@@ -78,12 +81,15 @@ func change_value(step: int) -> void:
 		level_index = clamp(level_index + step, 0, levels.size() -1)
 	
 	update_texts()
+	update_time()
 	await get_tree().process_frame
 	update_arrows()
+	
 
 func update_texts() -> void:
 	difficulty_label.text = difficulties[difficulty_index]
 	level_label.text = str(levels[level_index])
+	
 	
 	if multiply_label != null:
 		if difficulty_index > 0:
@@ -131,5 +137,17 @@ func start_game() -> void:
 		Sfx.confirm_sound.play()
 	
 	
+func update_time() -> void:
+	var times_array : Array[String] = TimeInLevels.best_times
+	
+	if times_array[level_index] == "00:00:00" or times_array[level_index].is_empty():
+		reset_label()
+		
+	if level_index >= 0 and level_index < times_array.size():
+		best_time_value_label.text = times_array[level_index]
 
+func reset_label() -> void:
+	best_time_value_label.text = "00:00:00"
+	
+	
 	
