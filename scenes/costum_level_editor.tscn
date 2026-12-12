@@ -90,6 +90,7 @@ _data = {
 script = ExtResource("1_80355")
 
 [node name="HUD" type="Control" parent="." unique_id=104567665]
+z_index = 99
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -187,6 +188,7 @@ current_level = 10
 
 [node name="PauseMenu" type="Control" parent="CanvasLayer" unique_id=1337901231]
 process_mode = 3
+z_index = 99
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

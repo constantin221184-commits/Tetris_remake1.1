@@ -6,6 +6,7 @@ const atlas_coords : Vector2i = Vector2i(7, 0)
 
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var player: CharacterBody2D = $Block_spawn/Player
+@onready var pause_menu: Control = $CanvasLayer/PauseMenu
 
 @onready var block_spawn: Node2D = $Block_spawn
 
@@ -14,6 +15,7 @@ var can_edit_level = true
 var cam_start_pos : Vector2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pause_menu.load_tilemap()
 	block_spawn.process_mode = Node.PROCESS_MODE_DISABLED
 	block_spawn.clear_tetromino()
 	block_spawn.clear_next_tetromino_preview()
@@ -84,3 +86,4 @@ func _on_test_level_button_button_down() -> void:
 		$HUD.visible = false
 		block_spawn.process_mode = Node.PROCESS_MODE_ALWAYS
 		block_spawn.start_new_game()
+		pause_menu.save_scene()

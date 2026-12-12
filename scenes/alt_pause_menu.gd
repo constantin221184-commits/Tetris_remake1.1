@@ -40,7 +40,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			accept_event()
 			
 		elif current_row == 1:
-			save_scene()
 			get_tree().paused = false
 			AudioServer.set_bus_effect_enabled(0, 0, false)
 			get_tree().change_scene_to_file("res://scenes/costum_level_editor.tscn")
@@ -61,7 +60,7 @@ func save_scene() -> void:
 	var data := {
 		"tilemap": board_layer.get_tile_map_data_as_array().hex_encode(),
 	}
-	var file := FileAccess.open("user://levels/level1.json", FileAccess.WRITE)   
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 
