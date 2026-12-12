@@ -8,6 +8,9 @@ var current_row: int = 0
 @onready var board_layer: TileMapLayer = $"../../Block_spawn/Board_layer"
 
 @export var arrow_padding: float = 16.0
+@onready var block_spawn: Node2D = $"../../Block_spawn"
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,7 +49,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			load_tilemap()
 			accept_event()
 			
-		elif current_row == 2:
+		elif current_row == 2 and block_spawn.process_mode != PROCESS_MODE_DISABLED:
+			get_tree().paused = false
+			AudioServer.set_bus_effect_enabled(0, 0, false)
+			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+			accept_event()
+			
+		elif current_row == 2 and block_spawn.process_mode != PROCESS_MODE_INHERIT:
 			save_scene()
 			get_tree().paused = false
 			AudioServer.set_bus_effect_enabled(0, 0, false)

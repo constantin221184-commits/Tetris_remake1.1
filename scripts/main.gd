@@ -179,6 +179,13 @@ func _physics_process(delta: float) -> void:
 		if fall_timer >= current_fall_interval:
 			move_tetromino(Vector2i.DOWN)
 			fall_timer = 0
+		
+	if $"/root/GameHud/GameOverLabel".visible == true:
+		if Input.is_action_just_pressed("ENTER"):
+			print("restart")
+			restart_level()
+			Sfx.restart_sound.pitch_scale = randf_range(0.8, 1.2)
+			Sfx.restart_sound.play()
 			
 	
 			
@@ -189,13 +196,6 @@ func _physics_process(delta: float) -> void:
 		#	#
 	
 		
-
-func _unhandled_input(_event: InputEvent) -> void:
-	if $"/root/GameHud/GameOverLabel".visible == true:
-		if Input.is_action_just_pressed("ENTER"):
-			restart_level()
-			Sfx.restart_sound.pitch_scale = randf_range(0.8, 1.2)
-			Sfx.restart_sound.play()
 
 func start_new_game() -> void:
 	
@@ -412,4 +412,11 @@ func teleport_player_to_spawn() -> void:
 	
 func restart_level() -> void:
 	get_tree().reload_current_scene()
+	
+	if GameHud.is_in_edit_scene:
+		$"../CanvasLayer/PauseMenu".load_tilemap()
+		
+
+		
+	print("restarting")
 	

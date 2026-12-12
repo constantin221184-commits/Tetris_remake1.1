@@ -17,39 +17,40 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var row_count = v_box_container.get_child_count()
 	
-	if event.is_action_pressed("DOWN"):
-		current_row = (current_row + 1) % row_count
-		await get_tree().process_frame
-		update_arrows()
-		accept_event()
-		
-	elif event.is_action_pressed("UP"):
-		current_row = (current_row -1 + row_count) % row_count
-		await get_tree().process_frame
-		update_arrows()
-		accept_event()
-		
-	elif event.is_action_pressed("ENTER"):
-		if current_row == 0:
-			get_tree().paused = false
-			AudioServer.set_bus_effect_enabled(0, 0, false)
-			resume()
+	if get_tree().paused == true:
+		if event.is_action_pressed("DOWN"):
+			current_row = (current_row + 1) % row_count
+			await get_tree().process_frame
+			update_arrows()
 			accept_event()
 			
-		elif current_row == 1:
-			get_tree().paused = false
-			AudioServer.set_bus_effect_enabled(0, 0, false)
-			get_tree().reload_current_scene()
-			resume()
+		elif event.is_action_pressed("UP"):
+			current_row = (current_row -1 + row_count) % row_count
+			await get_tree().process_frame
+			update_arrows()
 			accept_event()
 			
-		elif current_row == 2:
-			get_tree().paused = false
-			AudioServer.set_bus_effect_enabled(0, 0, false)
-			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-			accept_event()
-		
-		print(current_row)
+		elif event.is_action_pressed("ENTER"):
+			if current_row == 0:
+				get_tree().paused = false
+				AudioServer.set_bus_effect_enabled(0, 0, false)
+				resume()
+				accept_event()
+				
+			elif current_row == 1:
+				get_tree().paused = false
+				AudioServer.set_bus_effect_enabled(0, 0, false)
+				get_tree().reload_current_scene()
+				resume()
+				accept_event()
+				
+			elif current_row == 2:
+				get_tree().paused = false
+				AudioServer.set_bus_effect_enabled(0, 0, false)
+				get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+				accept_event()
+			
+			print(current_row)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
