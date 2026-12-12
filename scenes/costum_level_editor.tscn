@@ -1,0 +1,276 @@
+[gd_scene format=4 uid="uid://dv86gkkru3baf"]
+
+[ext_resource type="TileSet" uid="uid://bax8k63jekiq4" path="res://new_tile_set.tres" id="1_02gw1"]
+[ext_resource type="Script" uid="uid://t2br6gc6eirs" path="res://scenes/costum_level_editor.gd" id="1_80355"]
+[ext_resource type="LabelSettings" uid="uid://depkjoh61mses" path="res://main_font.res" id="2_tav1a"]
+[ext_resource type="FontFile" uid="uid://btpsimeg0qnht" path="res://art/PressStart2P-Regular.ttf" id="4_atlcf"]
+[ext_resource type="PackedScene" uid="uid://fm76jsrdsis0" path="res://scenes/player.tscn" id="5_3sx2h"]
+[ext_resource type="PackedScene" uid="uid://bexswr7g6cs06" path="res://scenes/finish_zone.tscn" id="6_j4dxu"]
+[ext_resource type="Script" uid="uid://21fx28sktgwg" path="res://scripts/main.gd" id="7_3sx2h"]
+[ext_resource type="Script" uid="uid://cja6gy5btt5ug" path="res://scripts/fireball_script.gd" id="8_88m33"]
+[ext_resource type="PackedScene" uid="uid://c2kc3fc7lxjss" path="res://scenes/timer.tscn" id="9_tj816"]
+[ext_resource type="Script" uid="uid://cs8rb1kmujuu5" path="res://scenes/alt_pause_menu.gd" id="11_glvmi"]
+[ext_resource type="Shader" uid="uid://doswfscx6iei1" path="res://scenes/pause_menu.gdshader" id="12_hn4be"]
+[ext_resource type="Texture2D" uid="uid://bkesdq87br7vy" path="res://art/arrow2.png" id="13_d3q3a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5r1t"]
+shader = ExtResource("12_hn4be")
+shader_parameter/lod = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glvmi"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.22352941, 0.22352941, 0.22352941, 1)
+
+[sub_resource type="Animation" id="Animation_v4r4p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1s2dm"]
+resource_name = "blur"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.8930000424175]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hn4be"]
+_data = {
+&"RESET": SubResource("Animation_v4r4p"),
+&"blur": SubResource("Animation_1s2dm")
+}
+
+[node name="CostumLevelEditor" type="Node2D" unique_id=22583436]
+script = ExtResource("1_80355")
+
+[node name="HUD" type="Control" parent="." unique_id=104567665]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="PanelContainer" parent="HUD" unique_id=1373253470]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 941.0
+offset_right = 1164.0
+offset_bottom = 502.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Panel" unique_id=548901658]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 33
+
+[node name="Label" type="Label" parent="HUD/Panel/VBoxContainer" unique_id=13791094]
+layout_mode = 2
+text = "CONTROLS"
+label_settings = ExtResource("2_tav1a")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD/Panel/VBoxContainer" unique_id=964049230]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 51
+
+[node name="Label2" type="Label" parent="HUD/Panel/VBoxContainer/VBoxContainer2" unique_id=1980347572]
+layout_mode = 2
+text = "LMB
+Place block"
+label_settings = ExtResource("2_tav1a")
+
+[node name="Label3" type="Label" parent="HUD/Panel/VBoxContainer/VBoxContainer2" unique_id=1677588249]
+layout_mode = 2
+text = "RMB
+delete block"
+label_settings = ExtResource("2_tav1a")
+
+[node name="Label4" type="Label" parent="HUD/Panel/VBoxContainer/VBoxContainer2" unique_id=2068049585]
+layout_mode = 2
+text = "Middle Mouse
+Pan Camera"
+label_settings = ExtResource("2_tav1a")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HUD/Panel/VBoxContainer" unique_id=2110406282]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 64
+
+[node name="TestLevel_button" type="Button" parent="HUD/Panel/VBoxContainer/VBoxContainer3" unique_id=1603495342]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_atlcf")
+theme_override_font_sizes/font_size = 32
+text = "TEST"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=208626364]
+position = Vector2(604, 349)
+
+[node name="Block_spawn" type="Node2D" parent="." unique_id=1460698156]
+script = ExtResource("7_3sx2h")
+
+[node name="Board_layer" type="TileMapLayer" parent="Block_spawn" unique_id=488302110]
+tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAAAABQAAAAHAAAAAAAAABUAAAAHAAAAAAABABUAAAAHAAAAAAACABUAAAAHAAAAAAADABUAAAAHAAAAAAAEABUAAAAHAAAAAAAFABUAAAAHAAAAAAAGABUAAAAHAAAAAAAHABUAAAAHAAAAAAAIABUAAAAHAAAAAAAJABUAAAAHAAAAAAAKABUAAAAHAAAAAAALABUAAAAHAAAAAAAMABUAAAAHAAAAAAANABUAAAAHAAAAAAAOABUAAAAHAAAAAAAPABUAAAAHAAAAAAAQABUAAAAHAAAAAAAQAAAAAAAHAAAAAAAPAAAAAAAHAAAAAAAOAAAAAAAHAAAAAAANAAAAAAAHAAAAAAAMAAAAAAAHAAAAAAALAAAAAAAHAAAAAAAKAAAAAAAHAAAAAAAJAAAAAAAHAAAAAAADAAAAAAAHAAAAAAACAAAAAAAHAAAAAAABAAAAAAAHAAAAAAAEAAAAAAAHAAAAAAAFAAAAAAAHAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAHAAAAAAARABUAAAAHAAAAAAASABUAAAAHAAAAAAATABUAAAAHAAAAAAAUABUAAAAHAAAAAAARAAAAAAAHAAAAAAASAAAAAAAHAAAAAAATAAAAAAAHAAAAAAAUAAAAAAAHAAAAAAAVABUAAAAHAAAAAAAWABUAAAAHAAAAAAAVAAAAAAAHAAAAAAAWAAAAAAAHAAAAAAAEABQAAAAHAAAAAAAEABMAAAAHAAAAAAAEABIAAAAHAAAAAAAEABEAAAAHAAAAAAADABEAAAAHAAAAAAACABEAAAAHAAAAAAABABEAAAAHAAAAAAAXABUAAAAHAAAAAAAYABUAAAAHAAAAAAAZABUAAAAHAAAAAAAaABUAAAAHAAAAAAAXAAAAAAAHAAAAAAAYAAAAAAAHAAAAAAAZAAAAAAAHAAAAAAAaAAAAAAAHAAAAAAAbAAAAAAAHAAAAAAAcAAAAAAAHAAAAAAAbABUAAAAHAAAAAAAdAAAAAAAHAAAAAAAeAAAAAAAHAAAAAAAfAAAAAAAHAAAAAAAgAAAAAAAHAAAAAAAhAAAAAAAHAAAAAAAiAAAAAAAHAAAAAAAjAAAAAAAHAAAAAAAkAAAAAAAHAAAAAAAkAAEAAAAHAAAAAAAkAAIAAAAHAAAAAAAkAAMAAAAHAAAAAAAkAAQAAAAHAAAAAAAkAAUAAAAHAAAAAAAkAAYAAAAHAAAAAAAkAAcAAAAHAAAAAAAkAAgAAAAHAAAAAAAkAAkAAAAHAAAAAAAkAAoAAAAHAAAAAAAkAAsAAAAHAAAAAAAkAAwAAAAHAAAAAAAkAA0AAAAHAAAAAAAkAA4AAAAHAAAAAAAkAA8AAAAHAAAAAAAkABAAAAAHAAAAAAAkABEAAAAHAAAAAAAkABIAAAAHAAAAAAAkABMAAAAHAAAAAAAkABQAAAAHAAAAAAAkABUAAAAHAAAAAAAjABUAAAAHAAAAAAAiABUAAAAHAAAAAAAhABUAAAAHAAAAAAAgABUAAAAHAAAAAAAfABUAAAAHAAAAAAAeABUAAAAHAAAAAAAdABUAAAAHAAAAAAAcABUAAAAHAAAAAAAjABEAAAAHAAAAAAAiABEAAAAHAAAAAAAhABEAAAAHAAAAAAAgABEAAAAHAAAAAAAgABIAAAAHAAAAAAAgABMAAAAHAAAAAAAgABQAAAAHAAAAAAA=")
+tile_set = ExtResource("1_02gw1")
+
+[node name="Active_layer" type="TileMapLayer" parent="Block_spawn" unique_id=583853636]
+tile_set = ExtResource("1_02gw1")
+
+[node name="Player" parent="Block_spawn" unique_id=102956025 instance=ExtResource("5_3sx2h")]
+position = Vector2(88, 476)
+
+[node name="Finish_zone" parent="Block_spawn" unique_id=314072736 instance=ExtResource("6_j4dxu")]
+position = Vector2(280, 3)
+
+[node name="Fireball_script" type="Node2D" parent="Block_spawn" unique_id=1122139389]
+script = ExtResource("8_88m33")
+should_spawn_fireballs = true
+fireball_height_y = 64.0
+far_l = 64
+far_r = 1000
+
+[node name="Fireball_cooldown" type="Timer" parent="Block_spawn" unique_id=241061950]
+wait_time = 0.2
+autostart = true
+
+[node name="Timer" parent="Block_spawn" unique_id=1488697115 instance=ExtResource("9_tj816")]
+current_level = 10
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2004588702]
+
+[node name="PauseMenu" type="Control" parent="CanvasLayer" unique_id=1337901231]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_glvmi")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/PauseMenu" unique_id=1405447727]
+material = SubResource("ShaderMaterial_q5r1t")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PauseMenu" unique_id=1136887657]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -223.0
+offset_right = 206.0
+offset_bottom = 223.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glvmi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenu/PanelContainer" unique_id=1655778006]
+layout_mode = 2
+theme_override_constants/separation = 63
+
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/PanelContainer/VBoxContainer" unique_id=1785443073]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_atlcf")
+theme_override_font_sizes/font_size = 34
+text = "PAUSE MENU"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenu/PanelContainer/VBoxContainer" unique_id=492968124]
+layout_mode = 2
+theme_override_constants/separation = 113
+
+[node name="Resume_label" type="Label" parent="CanvasLayer/PauseMenu/PanelContainer/VBoxContainer/ButtonContainer" unique_id=2090377682]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_atlcf")
+theme_override_font_sizes/font_size = 24
+text = "RESUME"
+horizontal_alignment = 1
+
+[node name="Resume_label2" type="Label" parent="CanvasLayer/PauseMenu/PanelContainer/VBoxContainer/ButtonContainer" unique_id=1892123489]
+layout_mode = 2
+text = "RETURN TO EDITOR"
+label_settings = ExtResource("2_tav1a")
+horizontal_alignment = 1
+
+[node name="MainMenu_label" type="Label" parent="CanvasLayer/PauseMenu/PanelContainer/VBoxContainer/ButtonContainer" unique_id=1627978602]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_atlcf")
+theme_override_font_sizes/font_size = 20
+text = "MAIN MENU (SAVES LEVEL)"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/PauseMenu" unique_id=1596423417]
+libraries/ = SubResource("AnimationLibrary_hn4be")
+
+[node name="LeftArrow" type="TextureRect" parent="CanvasLayer/PauseMenu" unique_id=14129799]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(0.505, 0.81)
+texture = ExtResource("13_d3q3a")
+
+[node name="RightArrow" type="TextureRect" parent="CanvasLayer/PauseMenu" unique_id=599998086]
+layout_mode = 0
+offset_left = 32.0
+offset_right = 96.0
+offset_bottom = 64.0
+scale = Vector2(-0.505, 0.81)
+texture = ExtResource("13_d3q3a")
+
+[connection signal="button_down" from="HUD/Panel/VBoxContainer/VBoxContainer3/TestLevel_button" to="." method="_on_test_level_button_button_down"]

@@ -52,8 +52,11 @@ offset_right = 1123.0
 offset_bottom = 426.0
 theme_override_fonts/font = SubResource("SystemFont_6761a")
 theme_override_font_sizes/font_size = 48
-text = "Speed 0"
+text = "SPEED 
+		
+		0"
 label_settings = ExtResource("2_gtnmc")
+vertical_alignment = 1
 
 [node name="GameOverLabel" type="Label" parent="." unique_id=1280668548]
 z_index = 98

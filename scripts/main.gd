@@ -112,6 +112,7 @@ func _ready() -> void:
 	
 	speed_text = GameHud.get_node("FallSpeedLabel")
 	GameHud.visible = true
+	print(GameHud.score_multiply)
 
 	start_new_game()
 	

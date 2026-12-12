@@ -102,6 +102,17 @@ text = "00:00:00
 "
 horizontal_alignment = 1
 
+[node name="CostumLevel_container" type="HBoxContainer" parent="HBoxContainer" unique_id=225028343]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CostumLevel_label" type="Label" parent="HBoxContainer/CostumLevel_container" unique_id=1943410728]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "COSTUME LEVEL EDITOR (WIP)"
+label_settings = ExtResource("6_oa1go")
+
 [node name="LeftArrow" type="TextureRect" parent="." unique_id=986440960]
 layout_mode = 0
 offset_right = 64.0

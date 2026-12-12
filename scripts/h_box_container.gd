@@ -72,6 +72,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if current_row == 2:
 			start_game()
 			accept_event()
+		if current_row == 4:
+			get_tree().change_scene_to_file("res://scenes/costum_level_editor.tscn")
+			accept_event()
 	
 	
 func change_value(step: int) -> void:
