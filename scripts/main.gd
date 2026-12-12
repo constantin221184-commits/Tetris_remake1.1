@@ -78,7 +78,6 @@ var next_piece_atlas: Vector2i
 @export var preview_tetromino_position : Vector2i = Vector2i(31, 6) 
 
 
-
 @onready var speed_text: Label
 var score : int = 0
 
@@ -412,4 +411,6 @@ func teleport_player_to_spawn() -> void:
 	
 func restart_level() -> void:
 	get_tree().reload_current_scene()
+	#if pause_menu.load_tilemap() != null:
+	#	pause_menu.load_tilemap()
 	

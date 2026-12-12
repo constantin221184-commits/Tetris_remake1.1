@@ -79,6 +79,7 @@ func paint_blocks(button: int) -> void:
 
 func _on_test_level_button_button_down() -> void:
 	if Input.is_action_just_pressed("MB_left"):
+		pause_menu.save_scene()
 		can_edit_level = false
 		player.can_move = true
 		camera_2d.position = cam_start_pos

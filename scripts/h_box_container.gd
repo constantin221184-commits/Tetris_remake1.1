@@ -74,6 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			accept_event()
 		if current_row == 4:
 			get_tree().change_scene_to_file("res://scenes/costum_level_editor.tscn")
+			alt_start()
 			accept_event()
 	
 	
@@ -90,12 +91,7 @@ func change_value(step: int) -> void:
 	
 
 func update_texts() -> void:
-	if TimeInLevels.times_visible == true:
-		$Times_container/time_label.visible = true
-		$Times_container/Best_time_Value_label.visible = true
-	else:
-		$Times_container/time_label.visible = false
-		$Times_container/Best_time_Value_label.visible = false
+	
 	
 	difficulty_label.text = difficulties[difficulty_index]
 	level_label.text = str(levels[level_index])
@@ -145,6 +141,12 @@ func start_game() -> void:
 	if level_index >= 0 and level_index < available_levels.size() and available_levels[level_index] != null:
 		get_tree().change_scene_to_packed(available_levels[level_index])
 		Sfx.confirm_sound.play()
+	
+func alt_start() -> void:
+	if GameHud.score_multiply != null:
+		GameHud.score_multiply = multiply_value
+		main_menu.multi = multiply_value
+		print(GameHud.score_multiply)
 	
 	
 func update_time() -> void:
