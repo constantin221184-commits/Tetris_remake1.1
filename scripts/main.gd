@@ -180,17 +180,13 @@ func _physics_process(delta: float) -> void:
 			move_tetromino(Vector2i.DOWN)
 			fall_timer = 0
 			
-			
-		# bomb mechanic
-		
-		#if Input.is_action_just_pressed("bomb"):
-			#trigger_bomb_mechanic()
+	
 			
 			# debug mode
-		if Input.is_action_just_pressed("teleport"):
-			player.global_position = get_global_mouse_position()
-			print(player.global_position)
-			#
+		#if Input.is_action_just_pressed("teleport"):
+		#	player.global_position = get_global_mouse_position()
+		#	print(player.global_position)
+		#	#
 	
 		
 

@@ -2,6 +2,7 @@ extends Node
 
 var best_times : Array[String] = ["00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00", "00:00:00"]
 
+var times_visible : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -9,7 +10,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	check_if_empty()
 
 
 
@@ -39,3 +40,11 @@ func format_time(t: float) -> String:
 	var seconds := int(fmod(t, 60))
 	var minutes := int(fmod(t, 3600) / 60)
 	return "%02d:%02d:%02d" % [minutes, seconds, msec]
+
+func check_if_empty() -> void:
+	var is_empty = best_times.all(func(eintrag): return eintrag == "00:00:00")
+	
+	if is_empty:
+		times_visible = false
+	else:
+		times_visible = true

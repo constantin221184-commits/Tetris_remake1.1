@@ -90,6 +90,13 @@ func change_value(step: int) -> void:
 	
 
 func update_texts() -> void:
+	if TimeInLevels.times_visible == true:
+		$Times_container/time_label.visible = true
+		$Times_container/Best_time_Value_label.visible = true
+	else:
+		$Times_container/time_label.visible = false
+		$Times_container/Best_time_Value_label.visible = false
+	
 	difficulty_label.text = difficulties[difficulty_index]
 	level_label.text = str(levels[level_index])
 	

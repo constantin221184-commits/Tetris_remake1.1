@@ -28,10 +28,10 @@ script = ExtResource("1_ekxnf")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1630595989]
 layout_mode = 1
-offset_left = 312.0
-offset_top = 146.0
-offset_right = 908.22
-offset_bottom = 557.0
+offset_left = 310.0
+offset_top = 94.0
+offset_right = 906.22
+offset_bottom = 619.0
 theme_override_constants/separation = 94
 script = ExtResource("2_bqqt6")
 available_levels = Array[PackedScene]([ExtResource("3_rtw2f"), ExtResource("4_oa1go"), ExtResource("5_tbmy8"), ExtResource("6_tbmy8"), ExtResource("7_jk1qb"), ExtResource("8_5dd4i"), ExtResource("9_flqon"), ExtResource("10_7b55j"), ExtResource("11_5pajh"), ExtResource("12_j7ex8")])
@@ -83,7 +83,7 @@ label_settings = ExtResource("6_oa1go")
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="Text_label" type="Label" parent="HBoxContainer/Times_container" unique_id=448786252]
+[node name="time_label" type="Label" parent="HBoxContainer/Times_container" unique_id=448786252]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -106,11 +106,11 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="CostumLevel_label" type="Label" parent="HBoxContainer/CostumLevel_container" unique_id=1943410728]
+[node name="CustomLevel_label" type="Label" parent="HBoxContainer/CostumLevel_container" unique_id=1943410728]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_vertical = 1
-text = "COSTUME LEVEL EDITOR (WIP)"
+text = "CUSTOM LEVEL EDITOR (WIP)"
 label_settings = ExtResource("6_oa1go")
 
 [node name="LeftArrow" type="TextureRect" parent="." unique_id=986440960]
