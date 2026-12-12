@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chakvxn33fts1"]
 
 [ext_resource type="FontFile" uid="uid://btpsimeg0qnht" path="res://art/PressStart2P-Regular.ttf" id="1_nld2j"]
-[ext_resource type="Script" uid="uid://t46bxwne7dr6" path="res://scenes/end_scene.gd" id="1_s7dif"]
+[ext_resource type="Script" uid="uid://t46bxwne7dr6" path="res://scripts/end_scene.gd" id="1_s7dif"]
 
 [node name="End_Scene" type="Control" unique_id=1987920509]
 layout_mode = 3
@@ -11,14 +11,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s7dif")
+metadata/_edit_use_anchors_ = true
 
 [node name="Thanks_label" type="Label" parent="." unique_id=289882786]
 z_index = 2
-layout_mode = 0
-offset_left = 5.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -595.0
 offset_top = 146.0
-offset_right = 1253.0
+offset_right = 653.0
 offset_bottom = 170.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_nld2j")
 theme_override_font_sizes/font_size = 23
@@ -26,21 +31,32 @@ text = "That were all the current levels, thx for playing :)"
 
 [node name="press_anything_label" type="Label" parent="." unique_id=675234153]
 z_index = 2
-layout_mode = 0
-offset_left = 204.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -396.0
 offset_top = 204.0
-offset_right = 1140.0
+offset_right = 540.0
 offset_bottom = 227.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(0.79512286, 0.958229, 0, 1)
 theme_override_fonts/font = ExtResource("1_nld2j")
 theme_override_font_sizes/font_size = 18
 text = "press anything to return to the main menu"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=157189210]
+[node name="Wait_time" type="Timer" parent="." unique_id=9778506]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=748481932]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.029506557, 0.029506557, 0.029506557, 1)
+
+[connection signal="timeout" from="Wait_time" to="." method="_on_wait_time_timeout"]

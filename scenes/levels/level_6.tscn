@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bexswr7g6cs06" path="res://scenes/finish_zone.tscn" id="3_5wshb"]
 [ext_resource type="PackedScene" uid="uid://cj722ml2qgf4" path="res://scenes/levels/level_7.tscn" id="5_i0fhw"]
 [ext_resource type="PackedScene" uid="uid://c2kc3fc7lxjss" path="res://scenes/timer.tscn" id="6_5wshb"]
+[ext_resource type="PackedScene" uid="uid://dqh56bei8g18" path="res://scenes/pause_menu.tscn" id="7_7x7cx"]
 
 [node name="level_6" type="Node2D" unique_id=1527345723]
 script = ExtResource("1_i0fhw")
@@ -27,3 +28,7 @@ next_level = ExtResource("5_i0fhw")
 
 [node name="Timer" parent="." unique_id=1488697115 instance=ExtResource("6_5wshb")]
 current_level = 6
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1332519888]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1569002560 instance=ExtResource("7_7x7cx")]

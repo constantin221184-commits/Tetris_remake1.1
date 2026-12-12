@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://chakvxn33fts1" path="res://scenes/end_scene.tscn" id="5_gnb3t"]
 [ext_resource type="Script" uid="uid://cja6gy5btt5ug" path="res://scripts/fireball_script.gd" id="6_hvxp4"]
 [ext_resource type="PackedScene" uid="uid://c2kc3fc7lxjss" path="res://scenes/timer.tscn" id="7_hh2oi"]
+[ext_resource type="PackedScene" uid="uid://dqh56bei8g18" path="res://scenes/pause_menu.tscn" id="8_qblg5"]
 
 [node name="Level_10" type="Node2D" unique_id=1678270000]
 script = ExtResource("1_gnb3t")
@@ -38,5 +39,9 @@ autostart = true
 
 [node name="Timer" parent="." unique_id=1488697115 instance=ExtResource("7_hh2oi")]
 current_level = 10
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=58050251]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1569002560 instance=ExtResource("8_qblg5")]
 
 [connection signal="timeout" from="Fireball_cooldown" to="Fireball_script" method="_on_fireball_cooldown_timeout"]

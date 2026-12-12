@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://cs0g5auw3655" path="res://sfx/SFX_22_Back_in_Room.wav" id="8_sqrre"]
 
 [node name="SFX" type="Node" unique_id=505543152]
+process_mode = 3
 script = ExtResource("1_2okqn")
 
 [node name="Tetromino_land_sound" type="AudioStreamPlayer" parent="." unique_id=1337290607]
