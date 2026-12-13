@@ -133,9 +133,10 @@ script = ExtResource("11_lgwnu")
 
 [node name="info_text" type="Label" parent="." unique_id=872476443]
 layout_mode = 0
-offset_left = 648.0
-offset_top = 673.0
-offset_right = 1148.0
-offset_bottom = 696.0
+offset_left = 362.0
+offset_top = 670.0
+offset_right = 1162.0
+offset_bottom = 693.0
 theme_override_fonts/font = ExtResource("14_5pajh")
-text = "(progress wont be saved!)"
+text = "Ur times won't be saved"
+horizontal_alignment = 2
